@@ -1,0 +1,15 @@
+services:
+  studyhelper:
+    build: .
+    expose:
+      - "3000"
+    volumes:
+      - econ-sprint-progress:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  econ-sprint-progress:
